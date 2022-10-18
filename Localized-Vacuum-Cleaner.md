@@ -8,7 +8,9 @@ After that, we have to make a correlation between the navigation matrix and the 
 
 <p align="center">
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/grid_fill.png" alt="grid modeling" width="600"/>
-Fig.1 Grid modeling
+</p>
+<p align="center">
+Fig 1. Grid modeling
 </p>
 
 ## Coordinate correspondence
