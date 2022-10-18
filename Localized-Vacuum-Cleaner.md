@@ -6,4 +6,8 @@ So, the first step is to think a design for the navigation matrix. A good approa
 
 After that, we have to make a correlation between the navigation matrix and the real pose of the robot.
 
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/grid_fill.png" alt="grid modeling" width="600"/>
+</p>
+
 ## Coordinate correspondence
