@@ -14,3 +14,6 @@ Fig 1. Grid modeling
 </p>
 
 ## Coordinate correspondence
+The next step consist in making a relation between the gazebo robot coordinates and the grid map ones. To do it, I use linear regression techniques to predict (x_grid, y_grid). We need to adjust two lines to correlate x_gazebo with x_grid and y_gazebo with y_grid.
+
+This is done manually, moving the robot to known positions and extracting the data to make the regression. Then I obtain the equations using matlab tools like **fitlm**. The more points used, the better precision we obtain.
