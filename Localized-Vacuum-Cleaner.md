@@ -35,3 +35,10 @@ The parameters mean the following:
 - **orientation** parameter, tells the robot where it have to face.
 - **w** is to set a turning velocity, it must be positive.
 - **tolerance** is to avoid oscillation once the robot is more or less orientated.
+
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/turnNexample.png" alt="Turn N example" width="800"/>
+</p>
+<p align="center">
+Fig 2. Turn N example.
+</p>
