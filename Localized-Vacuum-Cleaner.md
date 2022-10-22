@@ -37,8 +37,8 @@ The parameters mean the following:
 - **tolerance** is to avoid oscillation once the robot is more or less orientated.
 
 <p align="center">
-<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/turnNexample.png" alt="Turn N example" width="800"/>
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/turnNexample.png" alt="Turn N example" width="600"/>
 </p>
 <p align="center">
-Fig 2. Turn N example.
+Fig 2. Turn N example
 </p>
