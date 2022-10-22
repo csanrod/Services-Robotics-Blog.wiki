@@ -19,3 +19,15 @@ The next step consist in making a relation between the gazebo robot coordinates 
 To do it, I use linear regression techniques to predict (x_grid, y_grid). We need to adjust two lines to correlate x_gazebo with x_grid and y_gazebo with y_grid.
 
 This is done manually, moving the robot to known positions and extracting the data to make the regressions. Then I obtain the equations using matlab tools like **fitlm()**. The more points used, the better precision we obtain.
+
+# Movement
+## Turning and orientating the robot
+Another thing to do, is to establish the correct orientation in depend what situation, so a program this function that solves 2 tasks:
+1. Orient the robot wherever we want.
+2. Maintain the orientation while moving.
+
+```Python3
+def turning_control(robot_yaw, orientation, w=0.45, tolerance=0.06):
+```
+
+**Robot_yaw** is the current angle of the robot, the **orientation** parameter, tells the robot where it have to face, **w** is to set a turning velocity, must be positive, and **tolerance** is to avoid oscillation once the robot is more or less orientated.
