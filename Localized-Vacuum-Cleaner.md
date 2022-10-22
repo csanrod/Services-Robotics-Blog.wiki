@@ -30,4 +30,8 @@ Another thing to do, is to establish the correct orientation in depend what situ
 def turning_control(robot_yaw, orientation, w=0.45, tolerance=0.06):
 ```
 
-**Robot_yaw** is the current angle of the robot, the **orientation** parameter, tells the robot where it have to face, **w** is to set a turning velocity, must be positive, and **tolerance** is to avoid oscillation once the robot is more or less orientated.
+The parameters mean the following:
+- **robot_yaw** is the current angle of the robot.
+- **orientation** parameter, tells the robot where it have to face.
+- **w** is to set a turning velocity, it must be positive.
+- **tolerance** is to avoid oscillation once the robot is more or less orientated.
