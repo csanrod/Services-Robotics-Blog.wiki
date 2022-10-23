@@ -42,3 +42,16 @@ The parameters mean the following:
 <p align="center">
 Fig 2. Turn N example
 </p>
+
+## BSA - Backtracking Spiral Algorithm
+This is the algorithm we will use to cover and clean all the house. To do it, we establish some rules:
+- Robot goes forward if it's oriented and there is no obstacle in front.
+- If obstacle in front, the robot check right pose and if it's also obstaculized, check left pose.
+- Finally, if all poses are obstaculized, moves to the nearest free position in the grid map and starts again.
+
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/BSA_spiral.gif" alt="Spiral behavior" width="200"/>
+</p>
+<p align="center">
+Fig 3. Spiral behavior
+</p>
