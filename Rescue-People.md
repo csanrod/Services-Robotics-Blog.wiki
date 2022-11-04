@@ -9,6 +9,7 @@ The objective of this project is to seek people that is in the sea (simulating a
 To do it, we will use a recognition drone that takes off a boat, look for victims with computer vision techniques and transmits their coordinates to finally return again and land on the boat.
 
 # Coordinates and positions
+## Coordinates
 At the beginning, we had some previous information that we need to process. The problem gives us two GPS locations (boat and survivors) that we need to convert on UTM system in order to end the processing by transforming them into gazebo poses.
 
 The first transformations are done by hand using [this website](http://rcn.montana.edu/Resources/Converter.aspx), and the second ones, are solved correlating UTM meter difference and gazebo reference system, which results are:
@@ -18,10 +19,15 @@ The first transformations are done by hand using [this website](http://rcn.monta
 Where the difference is 40 m and -30 m respectively. In gazebo equals to (x, y) = (40, -30), and I decide to approximate it to (32, -32) to show a better and shorter demonstration in the video.
 
 <p align="center">
-<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/p2_coords.png" alt="Coords transformation" width="400"/>
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/p2_coords.png" alt="Coords transformation" width="500"/>
 </p>
 <p align="center">
 Fig 1. Coordinate transformation.
 </p>
 
 It is noteworthy that in a real scenario, we don't know exactly where to go, and we have to count other relevant variables like the battery, which will determine the time we can spend seeking survivors.
+
+## Camera pixels
+Also, we have to discover the relation between the pixels of the ventral camera (used to detect the victims), and the gazebo poses. To do it, we need to suppose that the image is perfectly center with the drone. 
+
+Then we simply pick 2 points and we get their coordinates in gazebo using the drone's pose, to finally apply a rule of three that gives usa transformation formula.
