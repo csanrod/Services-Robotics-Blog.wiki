@@ -50,3 +50,8 @@ Basically, we do this steps:
 5. Land (blocking...)
 
 # 4. Face recognition
+The last element that we need complete the task, is a way to detect if there is a person or not. In this case, we make use off **Haars Cascade** face recognition technique, that is a classical method that allows us to detect faces in the image.
+
+Nevertheless, there are some issues that need to be fixed, I mean, using this method doesn't detect rotated faces, so to solve it, I decide to modify some parameters that permits increase the detection by reducing the accuracy, which in this case isn't a problem because there aren't fake positives on the sea surface. Also, every image received, is rotated 90 degrees 4 times to ensure the detection and make the system more robust.
+
+Here is a small demonstration of how it works:
