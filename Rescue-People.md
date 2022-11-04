@@ -128,3 +128,5 @@ class Drone:
         '''
         pass
 ```
+
+And here is the rescue people video:
