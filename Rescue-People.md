@@ -41,3 +41,12 @@ Once the poses are all referenced to gazebo, we have to establish the drone traj
 <p align="center">
 Fig 3. State Machines.
 </p>
+
+Basically, we do this steps:
+1. Takeoff (blocking...)
+2. Command position (go to seek)
+3. Do spiral → W cte, V++ → Command velocity
+4. Command position (go to home)
+5. Land (blocking...)
+
+# 4. Face recognition
