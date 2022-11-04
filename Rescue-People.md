@@ -30,4 +30,4 @@ It is noteworthy that in a real scenario, we don't know exactly where to go, and
 ## Camera pixels
 Also, we have to discover the relation between the pixels of the ventral camera (used to detect the victims), and the gazebo poses. To do it, we need to suppose that the image is perfectly center with the drone. 
 
-Then we simply pick 2 points and we get their coordinates in gazebo using the drone's pose, to finally apply a rule of three that gives usa transformation formula.
+Then we simply pick 2 points and we get their coordinates in gazebo using the drone's pose, to finally apply a rule of three that gives us the transformation formula.
