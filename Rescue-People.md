@@ -55,3 +55,19 @@ The last element that we need complete the task, is a way to detect if there is 
 Nevertheless, there are some issues that need to be fixed, I mean, using this method doesn't detect rotated faces, so to solve it, I decide to modify some parameters that permits increase the detection by reducing the accuracy, which in this case isn't a problem because there aren't fake positives on the sea surface. Also, every image received, is rotated 90 degrees 4 times to ensure the detection and make the system more robust.
 
 Here is a small demonstration of how it works:
+
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/p2_face_detection.gif" alt="Face Detection Demonstration" width="400"/>
+</p>
+<p align="center">
+Fig 4.1 Face Detection Demonstration.
+</p>
+
+If we make a rotation it is mandatory to take into account the pixel correspondence related with the original image, like we see in this example:
+
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/p2_px_eq.png" alt="Pixel Correspondence" width="500"/>
+</p>
+<p align="center">
+Fig 4.2 Pixel Correspondence.
+</p>
