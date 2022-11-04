@@ -1,4 +1,4 @@
-# Introduction
+# 1. Introduction
 
 <p align="center">
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/p2_intro.png" alt="Rescue people intro" width="600"/>
@@ -8,7 +8,7 @@ The objective of this project is to seek people that is in the sea (simulating a
 
 To do it, we will use a recognition drone that takes off a boat, look for victims with computer vision techniques and transmits their coordinates to finally return again and land on the boat.
 
-# Coordinates and positions
+# 2. Coordinates and positions
 ## Coordinates
 At the beginning, we had some previous information that we need to process. The problem gives us two GPS locations (boat and survivors) that we need to convert on UTM system in order to end the processing by transforming them into gazebo poses.
 
@@ -22,7 +22,7 @@ Where the difference is 40 m and -30 m respectively. In gazebo equals to (x, y) 
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/p2_coords.png" alt="Coords transformation" width="500"/>
 </p>
 <p align="center">
-Fig 1. Coordinate transformation.
+Fig 2. Coordinate Transformation.
 </p>
 
 It is noteworthy that in a real scenario, we don't know exactly where to go, and we have to count other relevant variables like the battery, which will determine the time we can spend seeking survivors.
@@ -31,3 +31,13 @@ It is noteworthy that in a real scenario, we don't know exactly where to go, and
 Also, we have to discover the relation between the pixels of the ventral camera (used to detect the victims), and the gazebo poses. To do it, we need to suppose that the image is perfectly center with the drone. 
 
 Then we simply pick 2 points and we get their coordinates in gazebo using the drone's pose, to finally apply a rule of three that gives us the transformation formula.
+
+# 3. Movement
+Once the poses are all referenced to gazebo, we have to establish the drone trajectory. For my solution, I decided to make a nested state machine (control the trajectory) inside another state machine (checks if the drone is landed or not), described below:
+
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/p2_state_machine.png" alt="State Machines" width="500"/>
+</p>
+<p align="center">
+Fig 3. State Machines.
+</p>
