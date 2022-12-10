@@ -14,7 +14,7 @@ For the first problem, the car haves 3 lasers (front, right and back) of 180 deg
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/laserdata_autop.png" alt="Laser data" width="400"/>
 </p>
 
-So, the first step is to process the data given by them. For my solution, I use the mean of a certain range of values to compare with prefixed reference values, in order to establish the correct state.
+So, the first step is to process the data given by them. For my solution, I use the **mean of a certain range** of values to compare with prefixed reference values, in order to establish the correct state.
 
 ## 2.2 State machine
 For my initial code, I develop this logic:
@@ -36,4 +36,4 @@ But there are some problems that need to be solved if we want a robust solution.
 ## 2.3 Improvements
 ToDo...
 
-# 3. Autoparking A - Realistic approach
+# 3. Autoparking B - Realistic approach
