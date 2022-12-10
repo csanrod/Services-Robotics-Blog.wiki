@@ -1,6 +1,8 @@
-# 1. INTRODUCTION
+# 1. Introduction
 
-photo...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/intro_autop.png" alt="Autoparking intro" width="600"/>
+</p>
 
 In this task, we need to program a car that self parks, using the given sensors. To make it work, I decided to use a state machine where commands different linear and angular velocities, depending on whats the car state.
 
