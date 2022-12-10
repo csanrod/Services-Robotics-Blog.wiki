@@ -19,7 +19,9 @@ So, the first step is to process the data given by them. For my solution, I use 
 ## 2.2 State machine
 For my initial code, I develop this logic:
 
-photo3...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/statev1_autp.png" alt="Autoparking state machine" width="600"/>
+</p>
 
 Where:
 1. Looks for a free space.
