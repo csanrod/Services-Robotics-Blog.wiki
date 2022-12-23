@@ -44,7 +44,12 @@ The next step is to make a robust solution which includes as many cases as we ca
 
 In general terms, I had to reorganize the previous state machine to make it more extensible. Also I added another measure into the equations, which is an "inf" counter to know how many lasers aren't in range. The final result of that is this:
 
-foto de la nueva máquina de estados...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/Autoparking-states.png" alt="Definitive state machine" width="600"/>
+</p>
+<p align="center">
+Fig 2.3.1 State machine - Final
+</p>
 
 With the standard case shown in this video:
 
@@ -53,7 +58,12 @@ With the standard case shown in this video:
 ### Back space
 To look if it is available to park into a free space that is behind our car, I added a state that checks it and jumps into aligning the car to start back maneuver.
 
-foto del caso ...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/Autoparking-BackFree.png" alt="Back space" width="600"/>
+</p>
+<p align="center">
+Fig 2.3.2 Back space case.
+</p>
 
 And here the video:
 
@@ -62,7 +72,12 @@ And here the video:
 ### Tinny space
 Adjusting the centering movement (front and back) we can fit the car inside tighter gaps.
 
-foto del caso ...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/Autoparking-Tiny.png" alt="Tiny space" width="600"/>
+</p>
+<p align="center">
+Fig 2.3.3 Tiny space case.
+</p>
 
 Demostration:
 
@@ -71,7 +86,12 @@ Demostration:
 ### No front car reference
 In this case, I develop a front maneuver that takes the reference from the back car.
 
-foto del caso ...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/Autoparking-NoFront.png" alt="No front car" width="600"/>
+</p>
+<p align="center">
+Fig 2.3.4 No front car case.
+</p>
 
 Like is shown here:
 
@@ -80,7 +100,15 @@ Like is shown here:
 ### No references
 If we dont have references, the car will seek for one following the order of movement, until finds one and does the common maneuver with that reference.
 
-foto del caso...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/Autoparking-NoRef.png" alt="No references" width="600"/>
+</p>
+<p align="center">
+Fig 2.3.5 No references car case.
+</p>
 
 Resulting this:
 [Autoparking - Without cars to take references initially](https://www.youtube.com/watch?v=_nfiQovHncc)
+
+### Extra - Alignement
+For all the solutions, is necessary to be aligned, so I tried to align the car with the road using other cars and lasers info but my solution was inaccurate, so it isn't included.
