@@ -45,7 +45,7 @@ The next step is to make a robust solution which includes as many cases as we ca
 In general terms, I had to reorganize the previous state machine to make it more extensible. Also I added another measure into the equations, which is an "inf" counter to know how many lasers aren't in range. The final result of that is this:
 
 <p align="center">
-<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/Autoparking-states.png" alt="Definitive state machine" width="600"/>
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/Autoparking-states.png" alt="Definitive state machine" width="800"/>
 </p>
 <p align="center">
 Fig 2.3.1 State machine - Final
@@ -108,6 +108,7 @@ Fig 2.3.5 No references car case.
 </p>
 
 Resulting this:
+
 [Autoparking - Without cars to take references initially](https://www.youtube.com/watch?v=_nfiQovHncc)
 
 ### Extra - Alignement
