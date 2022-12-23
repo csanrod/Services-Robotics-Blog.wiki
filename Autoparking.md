@@ -6,7 +6,7 @@
 
 In this task, we need to program a car that self parks, using the given sensors. To make it work, I decided to use a state machine where commands different linear and angular velocities, depending on whats the car state.
 
-# 2. Autoparking A - Simple approach
+# 2. Autoparking
 ## 2.1 Sensors
 For the first problem, the car haves 3 lasers (front, right and back) of 180 degrees, oriented like this:
 
