@@ -42,7 +42,7 @@ But there are some problems that need to be solved if we want a robust solution.
 ## 2.3 Improvements
 The next step is to make a robust solution which includes as many cases as we can, to do it I treat the different cases separately.
 
-In general terms, I had to reorganize the previous state machine to make it more extensible. The final result of that is this:
+In general terms, I had to reorganize the previous state machine to make it more extensible. Also I added another measure into the equations, which is an "inf" counter to know how many lasers aren't in range. The final result of that is this:
 
 foto de la nueva máquina de estados...
 
