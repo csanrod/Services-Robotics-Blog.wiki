@@ -35,11 +35,52 @@ Where:
 3. Perform maneuvers.
 4. Centers the car leaving same distance between front and back car.
 
-[(VIDEO) Autoparking - v1](https://www.youtube.com/watch?v=5xiJs42iINU)
+[Autoparking - v1](https://www.youtube.com/watch?v=5xiJs42iINU)
  
 But there are some problems that need to be solved if we want a robust solution. For example, with this code, if there aren't any cars parked in front of the free space, our car never aligns with nothing. Also we need to see more cases, but that's something I'll expand in the next section.
 
 ## 2.3 Improvements
-ToDo...
+The next step is to make a robust solution which includes as many cases as we can, to do it I treat the different cases separately.
 
-# 3. Autoparking B - Realistic approach
+In general terms, I had to reorganize the previous state machine to make it more extensible. The final result of that is this:
+
+foto de la nueva máquina de estados...
+
+With the standard case shown in this video:
+
+[Autoparking - Standard Case](https://www.youtube.com/watch?v=HBb56IzAD4s)
+
+### Back space
+To look if it is available to park into a free space that is behind our car, I added a state that checks it and jumps into aligning the car to start back maneuver.
+
+foto del caso ...
+
+And here the video:
+
+[Autoparking - With back free space](https://www.youtube.com/watch?v=cOnWZnSi5E8)
+
+### Tinny space
+Adjusting the centering movement (front and back) we can fit the car inside tighter gaps.
+
+foto del caso ...
+
+Demostration:
+
+[Autoparking - Tinny Space](https://www.youtube.com/watch?v=r2wp7OHiEaE)
+
+### No front car reference
+In this case, I develop a front maneuver that takes the reference from the back car.
+
+foto del caso ...
+
+Like is shown here:
+
+[Autoparking - Without front car (back car reference)](https://www.youtube.com/watch?v=9dVJmzRR5YE)
+
+### No references
+If we dont have references, the car will seek for one following the order of movement, until finds one and does the common maneuver with that reference.
+
+foto del caso...
+
+Resulting this:
+[Autoparking - Without cars to take references initially](https://www.youtube.com/watch?v=_nfiQovHncc)
