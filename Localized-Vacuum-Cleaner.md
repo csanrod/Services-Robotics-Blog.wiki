@@ -64,27 +64,53 @@ In this part, I develop a better solution by creating a navigation map using occ
 
 Here is how it's done graphically:
 
-... IMAGEN ...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_map_to_nav.png" alt="Obstacle occupancy" width="800"/>
+</p>
+<p align="center">
+Fig 4. Obstacle occupancy
+</p>
 
 ## Localization and navigation
-In this case, instead of using prediction models, I use some useful transformations to relate eather reference systems. I had to rotate and traslate the gazebo reference system, and then I had to scale the result (because I need to transform gazebo meters into navigation pixels).
+In this case, instead of using prediction models, I use some useful transformations to relate either reference systems. I had to rotate and traslate the gazebo reference system, and then I had to scale the result (because I need to transform gazebo meters into navigation pixels).
 
 Down below it's post an image that summarizes what was explain before:
 
-... IMAGEN ...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_transformation.png" alt="Transformation" width="500"/>
+</p>
+<p align="center">
+Fig 5. Reference systems
+</p>
 
-... IMAGEN ...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_transformation_mat.png" alt="Transformation matrix" width="400"/>
+</p>
+<p align="center">
+Fig 6. Transformations
+</p>
+
 
 To scale it, I need to obtain the relation between pixels and meters, so in order to do that, I take the 3 corners of the map which I certainly know what coordinates are them:
 
-... IMAGEN ...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_corners.png" alt="Corners" width="250"/>
+</p>
+<p align="center">
+Fig 7. Reference points
+</p>
 
 ## BSA
 Last time, I used a self-created variant of this algorithm, which mades spirals but not in the way we want.
 
 Now, I reprogram this part using specifically the documentation given [in this paper](https://ieeexplore.ieee.org/document/1570413). To do it, I followed this instructions:
 
-... IMAGEN ...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_BSA.png" alt="BSA" width="400"/>
+</p>
+<p align="center">
+Fig 8. BSA pseudocode
+</p>
 
 After implementing it, and in addition with the previously used **Breath First Search**, we get a succesfully coverage of the house floor:
 
