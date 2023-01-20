@@ -62,6 +62,8 @@ After trying last solutions, my algorithms wasn't consistent enough, so I had to
 ## Maps
 In this part, I develop a better solution by creating a navigation map using occupancy cells, where if it's any **obstacle pixel** detected inside the cell, all the cell will be converted into an obstacle inside the navigation map.
 
+The idea behind is to avoid collisions. Also, and in addition with the erosion, allows a safer navigation for our vacuum cleaner.
+
 Here is how it's done graphically:
 
 <p align="center">
