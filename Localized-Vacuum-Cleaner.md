@@ -55,3 +55,20 @@ This is the algorithm we will use to cover and clean all the house. To do it, we
 <p align="center">
 Fig 3. Spiral behavior
 </p>
+
+# Revisiting localized vacuum cleaner
+After trying last solutions, my algorithms wasn't consistent enough, so I had to make some changes.
+
+## Maps
+In this part, I develop a better solution by creating a navigation map using occupancy cells, where if it's any **obstacle pixel** detected inside the cell, all the cell will be converted into an obstacle inside the navigation map.
+
+Here is how it's done graphically:
+
+... IMAGEN ...
+
+## Localization and navigation
+In this case, instead of using prediction models, I use some useful transformations to relate eather reference systems. I had to rotate and traslate the gazebo reference system, and then I had to scale the result (because I need to transform gazebo meters into navigation pixels).
+
+Down below it's post an image that summarizes what was explain before:
+
+... IMAGEN ...
