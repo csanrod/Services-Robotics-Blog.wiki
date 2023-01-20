@@ -95,6 +95,18 @@ Finally, I reused the movement code that I had done for the first aproach, which
 
 Here I encounter some **problems**. The main one was that the vacuum doesn't locates itself perfectly, so sometimes, when it fails, it detects that it's in the neighbour cell instead in the one it should be. To solve it, I tried different things:
 
-1. Tunning the meter to pixel conver
+1. Tunning the meter to pixel conversion.
+2. Tunning the tolerance of the orientation.
+3. Changing grid size.
+
+This last point was interesting because it turns out that if we have smaller cells, the vacuum cleaner cleans better than the other way, but it's harder to make a good localization.
+
+Also we notice that, this algorithm can be improved by making a recovery behavior when the vacuum cleaner is delocalized, in order to increase the 
+sturdiness.
+
+## Final results
+Here are the different attempts using some mentioned configurations:
+
+... VIDEOS ...
 
 
