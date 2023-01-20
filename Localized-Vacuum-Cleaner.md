@@ -116,7 +116,12 @@ Fig 8. BSA pseudocode
 
 After implementing it, and in addition with the previously used **Breath First Search**, we get a succesfully coverage of the house floor:
 
-... GIF ...
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_bsagif.gif" alt="32x32 example" width="300"/>
+</p>
+<p align="center">
+Fig 9. (32x32) example
+</p>
 
 ## Transforming into movement
 Finally, I reused the movement code that I had done for the first aproach, which translates orders into actions like moving forward and rotating.
