@@ -150,10 +150,13 @@ sturdiness.
 Here are the different attempts using some mentioned configurations:
 
 <p align="center">
-<a href="https://www.youtube.com/watch?v=9HRSWfNWE8s"> Video - (32x32) attempt - 58 %</a>
+<a href="https://www.youtube.com/watch?v=9HRSWfNWE8s"> Attempt 1 (32x32) - 58 %</a>
 </p>
 
 <p align="center">
-<a href="https://www.youtube.com/watch?v=zj4IP3xqawQ"> Video - (60x60) attempt - 58 %</a>
+<a href="https://www.youtube.com/watch?v=zj4IP3xqawQ"> Attempt 2 (60x60) adjusted - 58 %</a>
 </p>
 
+<p align="center">
+<a href="https://www.youtube.com/watch?v=yq6-xcGQ-Bs"> Final Attempt (32x32) adjusted - 68 %</a>
+</p>
