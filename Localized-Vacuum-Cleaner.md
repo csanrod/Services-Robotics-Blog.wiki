@@ -90,6 +90,11 @@ After implementing it, and in addition with the previously used **Breath First S
 
 ... GIF ...
 
-## Problems
+## Transforming into movement
+Finally, I reused the movement code that I had done for the first aproach, which translates orders into actions like moving forward and rotating.
+
+Here I encounter some **problems**. The main one was that the vacuum doesn't locates itself perfectly, so sometimes, when it fails, it detects that it's in the neighbour cell instead in the one it should be. To solve it, I tried different things:
+
+1. Tunning the meter to pixel conver
 
 
