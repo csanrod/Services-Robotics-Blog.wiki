@@ -72,3 +72,24 @@ In this case, instead of using prediction models, I use some useful transformati
 Down below it's post an image that summarizes what was explain before:
 
 ... IMAGEN ...
+
+... IMAGEN ...
+
+To scale it, I need to obtain the relation between pixels and meters, so in order to do that, I take the 3 corners of the map which I certainly know what coordinates are them:
+
+... IMAGEN ...
+
+## BSA
+Last time, I used a self-created variant of this algorithm, which mades spirals but not in the way we want.
+
+Now, I reprogram this part using specifically the documentation given [in this paper](https://ieeexplore.ieee.org/document/1570413). To do it, I followed this instructions:
+
+... IMAGEN ...
+
+After implementing it, and in addition with the previously used **Breath First Search**, we get a succesfully coverage of the house floor:
+
+... GIF ...
+
+## Problems
+
+
