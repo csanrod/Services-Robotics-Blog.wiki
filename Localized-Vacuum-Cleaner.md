@@ -126,7 +126,16 @@ Fig 9. (32x32) example
 ## Transforming into movement
 Finally, I reused the movement code that I had done for the first aproach, which translates orders into actions like moving forward and rotating.
 
-Here I encounter some **problems**. The main one was that the vacuum doesn't locates itself perfectly, so sometimes, when it fails, it detects that it's in the neighbour cell instead in the one it should be. To solve it, I tried different things:
+Here I encounter some **problems**. The main one was that the vacuum doesn't locates itself perfectly, so sometimes, when it fails, it detects that it's in the neighbour cell instead in the one it should be.
+
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_delocalization.gif" alt="Delocalization problem" width="300"/>
+</p>
+<p align="center">
+Fig 10. Delocalization problem
+</p>
+
+To solve it, I tried different things:
 
 1. Tunning the meter to pixel conversion.
 2. Tunning the tolerance of the orientation.
