@@ -170,5 +170,9 @@ Finally and after some testing here are the different attempts I get, using some
 </p>
 
 <p align="center">
-<a href="https://www.youtube.com/watch?v=yq6-xcGQ-Bs"> Attempt 3 (32x32) adjusted - 68 % - FINAL</a>
+<a href="https://www.youtube.com/watch?v=gS-ZFdJ1Dp8"> Attempt 3 (20x20) adjusted - 38 % (full cover)</a>
+</p>
+
+<p align="center">
+<a href="https://www.youtube.com/watch?v=yq6-xcGQ-Bs"> Attempt 4 (32x32) adjusted - 67 % (full cover) - FINAL</a>
 </p>
