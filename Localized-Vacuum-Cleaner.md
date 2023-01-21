@@ -81,7 +81,7 @@ Fig 4.1 Obstacle occupancy
 </p>
 
 ## 4.2. Localization and navigation
-In this case, instead of using prediction models, I use some useful transformations to relate either reference systems. I had to rotate and traslate the gazebo reference system, and then I had to scale the result (because I need to transform gazebo meters into navigation pixels).
+In this case, instead of using prediction models, I try coding some useful transformations to relate either reference systems. I had to rotate and traslate the gazebo reference system, and then I had to scale the result (because I need to transform gazebo meters into navigation pixels).
 
 Down below it's post an image that summarizes what was explain before:
 
