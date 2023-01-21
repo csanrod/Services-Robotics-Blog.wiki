@@ -1,5 +1,12 @@
-# Maps
-## Modeling grid map
+# 1. Introduction
+<p align="center">
+<img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_intro.jpg" alt="Introduction" width="800"/>
+</p>
+
+In this project we will develop an application for a high end vacuum cleaner. It consist in a robot that cleans the floor of the house systematically, using offline navigation techniques like BSA, or Backtracking Spiral Algorithm.
+
+# 2. Maps
+## 2.1. Modeling grid map
 First of all, we need to extract the PNG image of the map, in order to localize and track the vacuum cleaner. To do it, we have to create a navigation matrix where we will analyze **visited/unvisited** cells and **posible/imposible** cells to go in.
 
 So, the first step is to think a design for the navigation matrix. A good approach is to make the robot fit inside the cell (to avoid collisions while navigating), resulting in a 17x17 grid map. 
@@ -10,18 +17,18 @@ After that, we have to make a correlation between the navigation matrix and the 
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/grid_fill.png" alt="grid modeling" width="600"/>
 </p>
 <p align="center">
-Fig 1. Grid modeling
+Fig 2.1 Grid modeling
 </p>
 
-## Coordinate correspondence
+## 2.2. Coordinate correspondence
 The next step consist in making a relation between the gazebo robot coordinates and the grid map ones. 
 
 To do it, I use linear regression techniques to predict (x_grid, y_grid). We need to adjust two lines to correlate x_gazebo with x_grid and y_gazebo with y_grid.
 
 This is done manually, moving the robot to known positions and extracting the data to make the regressions. Then I obtain the equations using matlab tools like **fitlm()**. The more points used, the better precision we obtain.
 
-# Movement
-## Turning and orientating the robot
+# 3. Movement
+## 3.1. Turning and orientating the robot
 Another thing to do, is to establish the correct orientation in depend what situation, so a program this function that solves 2 tasks:
 1. Orient the robot wherever we want.
 2. Maintain the orientation while moving.
@@ -40,7 +47,7 @@ The parameters mean the following:
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/turnNexample.png" alt="Turn N example" width="600"/>
 </p>
 <p align="center">
-Fig 2. Turn N example
+Fig 3. Turn N example
 </p>
 
 ## BSA - Backtracking Spiral Algorithm
@@ -53,13 +60,13 @@ This is the algorithm we will use to cover and clean all the house. To do it, we
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/BSA_spiral.gif" alt="Spiral behavior" width="200"/>
 </p>
 <p align="center">
-Fig 3. Spiral behavior
+Fig 3.1 Spiral behavior
 </p>
 
-# Revisiting localized vacuum cleaner
+# 4. Revisiting localized vacuum cleaner
 After trying last solutions, my algorithms wasn't consistent enough, so I had to make some changes.
 
-## Maps
+## 4.1. Maps
 In this part, I develop a better solution by creating a navigation map using occupancy cells, where if it's any **obstacle pixel** detected inside the cell, all the cell will be converted into an obstacle inside the navigation map.
 
 The idea behind is to avoid collisions. Also, and in addition with the erosion, allows a safer navigation for our vacuum cleaner.
@@ -70,10 +77,10 @@ Here is how it's done graphically:
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_map_to_nav.png" alt="Obstacle occupancy" width="800"/>
 </p>
 <p align="center">
-Fig 4. Obstacle occupancy
+Fig 4.1 Obstacle occupancy
 </p>
 
-## Localization and navigation
+## 4.2. Localization and navigation
 In this case, instead of using prediction models, I use some useful transformations to relate either reference systems. I had to rotate and traslate the gazebo reference system, and then I had to scale the result (because I need to transform gazebo meters into navigation pixels).
 
 Down below it's post an image that summarizes what was explain before:
@@ -82,16 +89,15 @@ Down below it's post an image that summarizes what was explain before:
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_transformation.png" alt="Transformation" width="500"/>
 </p>
 <p align="center">
-Fig 5. Reference systems
+Fig 4.2.1 Reference systems
 </p>
 
 <p align="center">
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_transformation_mat.png" alt="Transformation matrix" width="400"/>
 </p>
 <p align="center">
-Fig 6. Transformations
+Fig 4.2.2 Transformations
 </p>
-
 
 To scale it, I need to obtain the relation between pixels and meters, so in order to do that, I take the 3 corners of the map which I certainly know what coordinates are them:
 
@@ -99,10 +105,10 @@ To scale it, I need to obtain the relation between pixels and meters, so in orde
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_corners.png" alt="Corners" width="250"/>
 </p>
 <p align="center">
-Fig 7. Reference points
+Fig 4.2.3 Reference points
 </p>
 
-## BSA
+## 4.3. BSA
 Last time, I used a self-created variant of this algorithm, which mades spirals but not in the way we want.
 
 Now, I reprogram this part using specifically the documentation given [in this paper](https://ieeexplore.ieee.org/document/1570413). To do it, I followed this instructions:
@@ -111,7 +117,7 @@ Now, I reprogram this part using specifically the documentation given [in this p
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_BSA.png" alt="BSA" width="400"/>
 </p>
 <p align="center">
-Fig 8. BSA pseudocode
+Fig 4.3.1 BSA pseudocode
 </p>
 
 After implementing it, and in addition with the previously used **Breath First Search**, we get a succesfully coverage of the house floor:
@@ -120,10 +126,10 @@ After implementing it, and in addition with the previously used **Breath First S
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_bsagif.gif" alt="32x32 example" width="300"/>
 </p>
 <p align="center">
-Fig 9. (32x32) example
+Fig 4.3.2 (32x32) example
 </p>
 
-## Transforming into movement
+## 4.4. Transforming into movement
 Finally, I reused the movement code that I had done for the first aproach, which translates orders into actions like moving forward and rotating.
 
 Here I encounter some **problems**. The main one was that the vacuum doesn't locates itself perfectly, so sometimes, when it fails, it detects that it's in the neighbour cell instead in the one it should be.
@@ -132,7 +138,7 @@ Here I encounter some **problems**. The main one was that the vacuum doesn't loc
 <img src="https://github.com/csanrod/Services-Robotics-Blog/blob/main/res/LVC_delocalization.gif" alt="Delocalization problem" width="300"/>
 </p>
 <p align="center">
-Fig 10. Delocalization problem
+Fig 4.4 Delocalization problem
 </p>
 
 To solve it, I tried different things:
@@ -141,13 +147,15 @@ To solve it, I tried different things:
 2. Tunning the tolerance of the orientation.
 3. Changing grid size.
 
-This last point was interesting because it turns out that if we have smaller cells, the vacuum cleaner cleans better than the other way, but it's harder to make a good localization.
+## 4.5. Conclusions and improvements
+After aplying that changes we see the next:
 
-Also we notice that, this algorithm can be improved by making a recovery behavior when the vacuum cleaner is delocalized, in order to increase the 
-sturdiness.
+It turns out that if we have smaller cells, the vacuum cleaner cleans better than the other way, but it's harder to make a good localization. Also is slower because it has to cover more cells. On the other hand, we see that if the cells are too big, the robot is more susceptible to collisions with the objects inside the map.
 
-## Final results
-Here are the different attempts using some mentioned configurations:
+Also I notice that this algorithm can be improved by making a recovery behavior when the vacuum cleaner is delocalized, in order to increase the sturdiness.
+
+## 4.6. Final results
+Finally and after some testing here are the different attempts I get, using some mentioned configurations:
 
 <p align="center">
 <a href="https://www.youtube.com/watch?v=9HRSWfNWE8s"> Attempt 1 (32x32) - 58 %</a>
@@ -158,5 +166,5 @@ Here are the different attempts using some mentioned configurations:
 </p>
 
 <p align="center">
-<a href="https://www.youtube.com/watch?v=yq6-xcGQ-Bs"> Final Attempt (32x32) adjusted - 68 %</a>
+<a href="https://www.youtube.com/watch?v=yq6-xcGQ-Bs"> Attempt 3 (32x32) adjusted - 68 % - FINAL</a>
 </p>
