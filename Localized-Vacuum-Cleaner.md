@@ -146,12 +146,15 @@ To solve it, I tried different things:
 1. Tunning the meter to pixel conversion.
 2. Tunning the tolerance of the orientation.
 3. Changing grid size.
+4. Adding virtual walls to increase distance in some points and avoid collisions.
 
 ## 4.5. Conclusions and improvements
-After aplying that changes we see the next:
+After applying that changes we see the next:
 
 It turns out that if we have smaller cells, the vacuum cleaner cleans better than the other way, but it's more susceptible delocalization problems. Also, it's slower cleaning the house, because it has to cover more cells. On the other hand, we see that if the cells are too big, 
 the robot collides more often, with the elements of the house.
+
+It is worth to mention that the system **works well against collisions**, because it reorientates if the robot isn't perfectly aligned with the cardinal axes.
 
 Finally I notice that this algorithm can be improved by making a **recovery behavior** when the vacuum cleaner is delocalized, in order to increase the sturdiness.
 
